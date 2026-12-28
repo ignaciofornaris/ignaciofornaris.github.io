@@ -9,7 +9,8 @@
 
   const slug = h => (h.match(/([\w-]+)\.(?:html|pdf)$/) || [])[1];
   const tipo = u => /\.pdf$/.test(u.pathname) ? 'PDF' : /ssrn\.com$/.test(u.hostname) ? 'SSRN' : /dialnet/.test(u.hostname) ? 'Dialnet'
-    : /unibo\.it$/.test(u.hostname) ? 'Repositorio' : /curia\.europa/.test(u.hostname) ? 'TJUE' : 'Revista o editorial';
+    : /unibo\.it$/.test(u.hostname) ? 'Repositorio' : /curia\.europa/.test(u.hostname) ? 'TJUE'
+    : /blog/.test(u.hostname) ? 'Blog' : 'Revista o editorial';
   document.addEventListener('click', e => {
     const el = e.target.closest('a,button'), p = el && el.closest('.pub');
     if (!el || !window.goatcounter || !goatcounter.count) return;
